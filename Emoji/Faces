@@ -1,0 +1,24 @@
+def get_input() -> str:
+    # ask user for text input
+    return input("Enter text with smileys: ")
+
+def convert(s: str) -> str:
+    # convert smileys in text
+    smiley_map = {
+        ':)': '😊',
+        ':-)': '😊',
+        ':D': '😄',
+        ':-D': '😄',
+        ':(': '😢',
+        ':-(': '😢'
+    }
+    result = s
+    for smiley, emoji in smiley_map.items():
+        result = result.replace(smiley, emoji)
+    return result
+
+def main():
+    # get user input
+    text = get_input()
+    # convert the smileys
+    converted_text = convert(text)
